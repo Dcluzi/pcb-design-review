@@ -171,3 +171,18 @@ scripts/path_goal.py 复用 RC 检查点的证据摘要，每次调用只推进�
 ```
 
 参考板通过局部检查。D17 不装、错值、J2 移位、删线全部拒绝，缺工程或替换工程设置均为 unknown。错值依赖范围冻结，不能推断能识别任意替代料。原 RC 的七个工程、两项报告检查、候选搜索和跨进程续跑回归均通过。局部样例未验证完整图板一致性、铺铜路径、抗扰性和投产条件。当前可复用的是测量、差异比较和状态判断方法，具体编辑窗口、阈值和恢复动作仍依赖此板。
+
+## 2026-12-30 · 08 KiCad 交换文件回放与验收边界
+
+承接 [07](https://github.com/Dcluzi/pcb-design-review/commit/158f5512bdf735644d47dc82af2ae8053dac7624)。补充[四轮机器可读记录](glasgow-run.json)，来自本地重跑，未引入上游成绩数据。缺失工具、复验不一致、非路径失败和已选文件变化均触发停机。分开保存完整样本与故意损坏的副本。
+
+G7 首先复用 KiCad 10.0.8 的 ExportSpecctraDSN 与 ImportSpecctraSES。首次回读时默认 SaveBoard 会扩写 .kicad_pro，工程设置逐字节检查失败。改为传入 aSkipSettings=True，只保存板文件，继续要求原配置完全相同。
+
+```bash
+/usr/bin/python3 -B tests/specctra.py ../exchange
+/usr/bin/python3 -B tests/specctra.py ../exchange-check --ses ../exchange/roundtrip.ses
+```
+
+测试在新目录生成 RC 工程，导出已走线和空走线两份 DSN。仅在测试副本中清除未锁定的样例走线。由原几何构造最小 SES，回读后复核各段坐标、层、宽度、网络、器件、板框、工程设置以及 ERC、DRC 和装配导出。完整回放通过，/GND、/IN、/OUT 分别为 14.321016、7.341726、16.446087 mm，合计 38.108829 mm。删除 /IN 的会话可以导入，但复验发现 1 个未连接错误和缺网，按预期拒绝。第二条命令用第一轮生成的会话验证外部文件入口，结果一致。
+
+当前环境未安装 Freerouting。本次没有真实路由器成绩。测试仅支持自带的双层 RC 样例，限定正面单层直线段，尚未证明复杂叠层、禁布区或已锁定铜可无损交换。下一步及 G8 的四组实验设计见[任务清单](GOAL-BACKLOG.md)。在有独立未见样本和相同预算前，不据本轮结果宣称持续 Agent 更优。

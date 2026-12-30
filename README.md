@@ -31,6 +31,7 @@
 - [KiCad 操作手册](references/kicad.md)
 - [技术资料](references/sources.md)
 - [开发日志与验证记录](docs/DEVELOPMENT.md)
+- [前人工作、实际复用与许可核查](docs/REUSE.md)
 
 ## 哪些工作适合 /goal
 
@@ -53,6 +54,12 @@
 ```
 
 在仓库根目录执行，按本机修改 Python 和标准库路径。每次使用新的输出目录。第一条命令输出 search.json，只有 improved 状态下才采用 selected.path 指向的候选工程。后两条命令重建反例并检查优化结果。详见 [操作方法与验收边界](references/kicad.md)。
+
+## 一个 DRC 看不出来的例子
+
+在 Glasgow 的四层参考板副本上，我们固定 J2 和 D17，给一段走线人为加上绕行。四个版本的焊盘直距都是 5.34 mm，都没有新增 DRC 违规，沿铜线的距离却分别为 6.50、6.17、6.00 和 5.92 mm。前三轮超出自定的 5.94 mm 回归上限。第四轮在新副本上复验通过。参考板原线长 5.84 mm，仍然更短。
+
+这个测试借助 DeepPCB 的测量工具，验证 Agent 何时能继续修复、何时应当停下。它只检查特定路径，原板 30 条警告仍在，不能据此确认 ESD 性能或投板。见[复现与 /goal 任务卡](references/deeppcb.md)和[本地实测数据](docs/glasgow-run.json)。
 
 ## 使用
 

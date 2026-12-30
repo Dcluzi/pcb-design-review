@@ -1,0 +1,292 @@
+{
+  "experiment": "local synthetic detours on a routed reference, no model grades",
+  "revision": "158f5512bdf735644d47dc82af2ae8053dac7624",
+  "upstream": "4489bbd3ae925bda374c02a5e19599a1fd5b5e87",
+  "policy": {
+    "budget": 4,
+    "profile_sha": "1ad768744be36a657015617b11a344ed27485b359be77ff8221a44ffc3787c5c"
+  },
+  "baseline": {
+    "drc": {
+      "added": [],
+      "counts": {
+        "warning": 30
+      },
+      "ignored": [
+        "footprint_filters_mismatch",
+        "missing_courtyard",
+        "npth_inside_courtyard",
+        "pth_inside_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries"
+      ],
+      "removed": [],
+      "unconnected": 0
+    },
+    "failures": [],
+    "kicad": "10.0.8",
+    "measurements": [
+      {
+        "direct_mm": 5.34,
+        "length_mm": 5.84,
+        "max_mm": 5.94,
+        "max_vias": 0,
+        "pads": [
+          "J2.1",
+          "D17.1"
+        ],
+        "vias": 0
+      }
+    ],
+    "profile": "glasgow-vsense-regression-v1",
+    "status": "pass"
+  },
+  "trials": [
+    {
+      "action": {
+        "offset_um": 800,
+        "reason": "injected_detour"
+      },
+      "pcb_sha256": "59cf9275433bb9c525390174c33017676e1c76e63ca89436fee4eacb5c162764",
+      "drc": {
+        "added": [],
+        "counts": {
+          "warning": 30
+        },
+        "ignored": [
+          "footprint_filters_mismatch",
+          "missing_courtyard",
+          "npth_inside_courtyard",
+          "pth_inside_courtyard",
+          "track_not_centered_on_via",
+          "tuning_profile_track_geometries"
+        ],
+        "removed": [],
+        "unconnected": 0
+      },
+      "failures": [
+        "path_length:0"
+      ],
+      "kicad": "10.0.8",
+      "measurements": [
+        {
+          "direct_mm": 5.34,
+          "length_mm": 6.5,
+          "max_mm": 5.94,
+          "max_vias": 0,
+          "pads": [
+            "J2.1",
+            "D17.1"
+          ],
+          "vias": 0
+        }
+      ],
+      "profile": "glasgow-vsense-regression-v1",
+      "status": "reject"
+    },
+    {
+      "action": {
+        "offset_um": 400,
+        "reason": "path_length:0"
+      },
+      "pcb_sha256": "0dac224fc1af440241825b435a18f4b014b3e0f3441f180a40fbd3bcb2bff767",
+      "drc": {
+        "added": [],
+        "counts": {
+          "warning": 30
+        },
+        "ignored": [
+          "footprint_filters_mismatch",
+          "missing_courtyard",
+          "npth_inside_courtyard",
+          "pth_inside_courtyard",
+          "track_not_centered_on_via",
+          "tuning_profile_track_geometries"
+        ],
+        "removed": [],
+        "unconnected": 0
+      },
+      "failures": [
+        "path_length:0"
+      ],
+      "kicad": "10.0.8",
+      "measurements": [
+        {
+          "direct_mm": 5.34,
+          "length_mm": 6.17,
+          "max_mm": 5.94,
+          "max_vias": 0,
+          "pads": [
+            "J2.1",
+            "D17.1"
+          ],
+          "vias": 0
+        }
+      ],
+      "profile": "glasgow-vsense-regression-v1",
+      "status": "reject"
+    },
+    {
+      "action": {
+        "offset_um": 200,
+        "reason": "path_length:0"
+      },
+      "pcb_sha256": "83edd08a4cd8927f24dfbb07094d95e500a25e507a6384240f872b9099aee5c1",
+      "drc": {
+        "added": [],
+        "counts": {
+          "warning": 30
+        },
+        "ignored": [
+          "footprint_filters_mismatch",
+          "missing_courtyard",
+          "npth_inside_courtyard",
+          "pth_inside_courtyard",
+          "track_not_centered_on_via",
+          "tuning_profile_track_geometries"
+        ],
+        "removed": [],
+        "unconnected": 0
+      },
+      "failures": [
+        "path_length:0"
+      ],
+      "kicad": "10.0.8",
+      "measurements": [
+        {
+          "direct_mm": 5.34,
+          "length_mm": 6.0,
+          "max_mm": 5.94,
+          "max_vias": 0,
+          "pads": [
+            "J2.1",
+            "D17.1"
+          ],
+          "vias": 0
+        }
+      ],
+      "profile": "glasgow-vsense-regression-v1",
+      "status": "reject"
+    },
+    {
+      "action": {
+        "offset_um": 100,
+        "reason": "path_length:0"
+      },
+      "pcb_sha256": "3664f2694b1feafc356e7bf004e884dfe2a49b5f87c6c0c3ac1ffb74e7443580",
+      "drc": {
+        "added": [],
+        "counts": {
+          "warning": 30
+        },
+        "ignored": [
+          "footprint_filters_mismatch",
+          "missing_courtyard",
+          "npth_inside_courtyard",
+          "pth_inside_courtyard",
+          "track_not_centered_on_via",
+          "tuning_profile_track_geometries"
+        ],
+        "removed": [],
+        "unconnected": 0
+      },
+      "failures": [],
+      "kicad": "10.0.8",
+      "measurements": [
+        {
+          "direct_mm": 5.34,
+          "length_mm": 5.92,
+          "max_mm": 5.94,
+          "max_vias": 0,
+          "pads": [
+            "J2.1",
+            "D17.1"
+          ],
+          "vias": 0
+        }
+      ],
+      "profile": "glasgow-vsense-regression-v1",
+      "status": "pass"
+    }
+  ],
+  "status": "achieved",
+  "selected": "trial-4/project/glasgow.kicad_pcb",
+  "final": {
+    "drc": {
+      "added": [],
+      "counts": {
+        "warning": 30
+      },
+      "ignored": [
+        "footprint_filters_mismatch",
+        "missing_courtyard",
+        "npth_inside_courtyard",
+        "pth_inside_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries"
+      ],
+      "removed": [],
+      "unconnected": 0
+    },
+    "failures": [],
+    "kicad": "10.0.8",
+    "measurements": [
+      {
+        "direct_mm": 5.34,
+        "length_mm": 5.92,
+        "max_mm": 5.94,
+        "max_vias": 0,
+        "pads": [
+          "J2.1",
+          "D17.1"
+        ],
+        "vias": 0
+      }
+    ],
+    "profile": "glasgow-vsense-regression-v1",
+    "status": "pass"
+  },
+  "budget_one": "exhausted",
+  "controls": {
+    "dnp": {
+      "status": "reject",
+      "failures": [
+        "edit_scope",
+        "population:D17"
+      ]
+    },
+    "wrong": {
+      "status": "reject",
+      "failures": [
+        "edit_scope"
+      ]
+    },
+    "move": {
+      "status": "reject",
+      "failures": [
+        "edit_scope",
+        "anchor:J2",
+        "drc"
+      ]
+    },
+    "open": {
+      "status": "reject",
+      "failures": [
+        "edit_scope",
+        "drc"
+      ]
+    },
+    "missing": {
+      "status": "unknown",
+      "failures": []
+    },
+    "rules": {
+      "status": "unknown",
+      "failures": []
+    },
+    "missing-tool": {
+      "status": "unknown",
+      "failures": []
+    }
+  }
+}

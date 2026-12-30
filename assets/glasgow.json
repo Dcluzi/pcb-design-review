@@ -1,0 +1,16 @@
+{
+  "id": "glasgow-vsense-regression-v1",
+  "revision": "4489bbd3ae925bda374c02a5e19599a1fd5b5e87",
+  "reference": "tasks/esd-protection/answer-key/glasgow.kicad_pcb",
+  "pcb_sha256": "b830310510ef3c95e216ae53e1e566f4b648407eda7d45c19ba11871b0cf6514",
+  "pro_sha256": "63f4dea29e644611b105fa07298b56210fa15861816d6e987cd700fc1435560b",
+  "editable_segment": "8d15c628-4a2e-4de1-951a-d1f67ed44189",
+  "net": "/IO_Banks/IO_Buffer_A/VSENSE",
+  "layer": "F.Cu",
+  "width_mm": 0.15,
+  "required": ["D17"],
+  "fixed": {"J2": [92.57,77.72]},
+  "paths": [
+    {"pads": ["J2.1","D17.1"], "max_mm": 5.94, "max_vias": 0}
+  ]
+}

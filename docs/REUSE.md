@@ -29,3 +29,14 @@
 | [tscircuit Skill](https://github.com/tscircuit/skill/blob/main/LICENSE) | MIT 962286f0e0bb | 工具调用规范，仅核对该 Skill |
 
 Cadence、Flux 和 Quilter 仅作公开工作流参考。未取得其内部实现授权。若未来分发第三方源码、二进制、模型或硬件，应重新核对具体版本、文件头、NOTICE、依赖与实际分发方式。
+
+## 2026-12-31 · G8 候选板来源
+
+根据 [DeepPCB 固定版本来源表](https://github.com/arx-lab/deeppcb/blob/4489bbd3ae925bda374c02a5e19599a1fd5b5e87/tasks/SOURCES.md) 和原项目固定版本核对。只记录 [starting-board 元数据](g8/candidates.json)，未复制图板和评测材料。inventory_sha256 是按相对路径排序的文件名到 Git blob 编号映射的规范 JSON 摘要。它用于检查选题阶段清单，正式登记仍需验证实际输入。
+
+| 候选 | 硬件来源 | 本轮核对结果 |
+|---|---|---|
+| ethernet-phy | [OLIMEX ESP32-POE](https://github.com/OLIMEX/ESP32-POE/tree/deb38a377d50eadb04ddc7118a17a5ae58b1ee53) | README 单列硬件 Apache-2.0、软件 GPL3。[许可原文](https://github.com/OLIMEX/ESP32-POE/blob/deb38a377d50eadb04ddc7118a17a5ae58b1ee53/LICENSE)。起始清单 3 个文件。 |
+| usb3-ss | [Antmicro Jetson Nano Baseboard](https://github.com/antmicro/jetson-nano-baseboard/tree/d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3) | README 和 [许可原文](https://github.com/antmicro/jetson-nano-baseboard/blob/d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3/LICENSE) 标明 Apache-2.0。起始清单 11 个文件。 |
+
+两者均只列为待评估对象，未认定具备完整测试条件。上游软件和硬件的许可范围不能延伸到第三方评分文本、任务描述和历史结果。

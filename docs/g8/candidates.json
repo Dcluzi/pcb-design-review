@@ -1,0 +1,44 @@
+{
+  "status": "metadata_only",
+  "deeppcb": "4489bbd3ae925bda374c02a5e19599a1fd5b5e87",
+  "candidates": [
+    {
+      "task": "ethernet-phy",
+      "upstream": "OLIMEX/ESP32-POE",
+      "revision": "deb38a377d50eadb04ddc7118a17a5ae58b1ee53",
+      "hardware_license": "Apache-2.0",
+      "license_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "path": "tasks/ethernet-phy/starting-board",
+      "tree": "455a3405464b2e5ee68c7122457c00270ae3c2b1",
+      "blob_ids": {
+        "ESP32-PoE_Rev_M2.kicad_pcb": "3d55e8030013a44d354866c46c9a8921a3702258",
+        "ESP32-PoE_Rev_M2.kicad_pro": "b9098bd0037410cd6efdfe1c8400410fcd818d0b",
+        "ESP32-PoE_Rev_M2.kicad_sch": "c73488226ddde676c848f508c8244562ff42fb20"
+      },
+      "inventory_sha256": "62d6d5073803527d12ba0a965f500e8c301d74c7d3a6d019671c743eafe5650d"
+    },
+    {
+      "task": "usb3-ss",
+      "upstream": "antmicro/jetson-nano-baseboard",
+      "revision": "d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3",
+      "hardware_license": "Apache-2.0",
+      "license_blob": "57bc88a15a0ee8266c259b2667e64608d3f7e292",
+      "path": "tasks/usb3-ss/starting-board",
+      "tree": "45339695313e4b40bc2cb9296f97c022d03c8672",
+      "blob_ids": {
+        "LICENSE": "57bc88a15a0ee8266c259b2667e64608d3f7e292",
+        "csi.kicad_sch": "9728dbd1890cda92cde080a99ab266eaa987db95",
+        "display.kicad_sch": "e722bb6bcacde4f52c9ff1e3c3c2b377cb46317b",
+        "id-serial.kicad_sch": "72b824447b9013eb246c01aa81d556c8b5453922",
+        "interfaces.kicad_sch": "ec202ece417feb158de4c50f7afbe359fe6e2f7a",
+        "jetson-nano-baseboard.kicad_pcb": "e5b38a962c61ad7eec6224b5d12fb67d6ce873a5",
+        "jetson-nano-baseboard.kicad_pro": "445fac86affdb21815b9a6a9f3bead6b62eb3ccd",
+        "jetson-nano-baseboard.kicad_sch": "cf770d59661df9ab220ede7b8bdc2d32801ec944",
+        "som.kicad_sch": "1d5b2320a83669a96382becb54700b9774021118",
+        "supply.kicad_sch": "dc217d3709fc1b00e678d19775677948c2b22864",
+        "usb-debug.kicad_sch": "188285075c890ba7b33cbfc588a632955ecc5a70"
+      },
+      "inventory_sha256": "29c59efb4b018c3d3b320d5c70de1699946a4ca66ebdc2a4c713383d52b08a26"
+    }
+  ]
+}

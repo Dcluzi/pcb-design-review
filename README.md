@@ -43,6 +43,12 @@
 /usr/bin/python3 -B tests/goals.py work/goal-regression
 ```
 
+## 持续修复与多次独立尝试，如何公平比较？
+
+按任务和种子预先登记四个组别，每组只计一次最终交付。超时和漏交仍进入分母，另列双方均有明确工程判定的配对。现已用合成反例验证统计，并重放 G7 两条实际布线记录。三种 Agent 尚未做正式对照。
+
+[实验登记与复现](references/g8.md) · [开发日志](docs/DEVELOPMENT.md) · [候选测试板](docs/g8/candidates.json)
+
 ## 可复现的 RC 自动布局实验
 
 用 KiCad 10.0.8 和配套 pcbnew、标准库验证。脚本生成自带样例，初筛 100 组布局并默认复验 3 组。候选 001 的顶层线段总长从 38.109 mm 缩短至 14.643 mm，详见 [板图与开发日志](docs/DEVELOPMENT.md)。仅适用于本样例，复杂板继续使用通用审查流程。

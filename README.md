@@ -6,6 +6,7 @@
 - [设计与审查规范](references/rules.md)
 - [KiCad 操作手册](references/kicad.md)
 - [技术资料](references/sources.md)
+- [开发日志与验证记录](docs/DEVELOPMENT.md)
 
 ## 使用
 

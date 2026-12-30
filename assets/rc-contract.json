@@ -1,0 +1,15 @@
+{
+  "id": "rc-lowpass-v1",
+  "parts": {
+    "J1": ["IO", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", ["/IN", "/OUT", "/GND"]],
+    "R1": ["1k", "Resistor_SMD:R_0603_1608Metric", ["/IN", "/OUT"]],
+    "C1": ["100n", "Capacitor_SMD:C_0603_1608Metric", ["/OUT", "/GND"]]
+  },
+  "fixed": {"J1": [95, 87.46, 0]},
+  "rectangle_mm": [90, 80, 30, 20],
+  "min_width_mm": 0.20,
+  "allowed_ignored": {
+    "erc": ["single_global_label", "four_way_junction", "simulation_model_issue", "footprint_filter"],
+    "drc": ["missing_courtyard", "track_not_centered_on_via", "tuning_profile_track_geometries", "footprint_filters_mismatch", "footprint_type_mismatch"]
+  }
+}

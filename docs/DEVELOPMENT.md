@@ -21,3 +21,28 @@
 2. T02 建立独立验收。A 通过，B 应同时报线宽和漏装，C 应报漏装。补充错值、缺文件、越权移动和报告异常。
 3. T03 固定 J1，探索 R1、C1 的布局并重新布线。给出回读长度、筛选记录、独立复验、失败及无改进时的行为。首轮上限 100 组。
 4. 每轮记录输入版本、决策依据、改动、复现命令、结果、局限与下一步。电气性能、实物和制造放行单独验收。
+
+## 2026-12-30 · 02 独立验收与反例回归
+
+从 [01 的验收计划](https://github.com/Dcluzi/pcb-design-review/commit/39f0a5062884bced7a69f21044fbc5ce45ecd55e) 开始。T01、T02 只覆盖自带的单页 RC 工程。用 KiCad 10.0.8、本机配套库和 pcbnew，在新目录运行以下命令。
+
+```bash
+/usr/bin/python3 -B tests/regression.py work/rc-tests
+/usr/bin/python3 -B scripts/evaluate.py work/rc-tests/C/filter.kicad_pro work/recheck-c
+```
+
+第二条预期退出 1。每个工程的 checks 保留 ERC、DRC、网表和命令记录。board.json 记录板框、器件和线路。bom.csv 与 pos.csv 分别从图和板重新导出。evaluation.json 中 0/pass 表示本样例指定检查通过，1/reject 表示发现违规，2/unknown 表示无法完整验收。复跑请换新目录。
+
+| 样例或故障 | 实际结果 | 关键证据 |
+|---|---|---|
+| A 原版 | pass | 7 脚，3 网，38.108829 mm |
+| B 线宽 0.15 mm，C1 不装 | reject | 低于 0.20 mm，DRC 1 错，图板 DNP 和两份装配输出均检出 |
+| C 线宽 0.22 mm，C1 不装 | reject | DRC 0 错，按独立装配要求拒绝 |
+| C1 从 100n 改为 10n | reject | 电气规则无活动发现，标称值与合同不符 |
+| J1 右移 1 mm | reject | 固定坐标违反要求 |
+| 删去 IN 一段导线 | reject | 未连接 1 项 |
+| 缺少原理图 | unknown | 无法取得输入，阻止采用 |
+| 额外忽略线宽检查 | 拒绝 | 超出允许忽略项 |
+| 缺少图板一致性检查 | 证据不足 | 检查不完整 |
+
+**调试记录。** 初次在循环内用 Remove 移走走线，随后出现 SWIG 对象异常，开路样本得到 unknown。对仅供丢弃的内存副本改用 Delete 后，两组运行中的异常消失。原 A/B/C 复测与从零重建的样例一致。重建的七组工程及两项报告测试均通过，脚本同时比较验收前后输入目录的文件内容。工程默认忽略 4 项 ERC 和 5 项 DRC，具体键保存在独立的 [约束文件](../assets/rc-contract.json)。未核实实物器件、工差和频响。下一步用同一套验收筛选新布局。

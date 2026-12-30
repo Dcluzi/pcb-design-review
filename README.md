@@ -8,6 +8,16 @@
 - [技术资料](references/sources.md)
 - [开发日志与验证记录](docs/DEVELOPMENT.md)
 
+## 哪些工作适合 /goal
+
+[任务判定和可复制目标](references/goals.md) · [开发任务与依赖](docs/GOAL-BACKLOG.md)
+
+分步运行只用于边界清楚、验收可重复且确实需要多轮推进的工作。scripts/goal.py 提供 init、status 和 step。每次验证一个候选，达到长度目标后还要独立复验。预算耗尽、输入变化或缺证据都不会返回已达标。脚本本身不启动平台目标。
+
+```bash
+/usr/bin/python3 -B tests/goals.py work/goal-regression
+```
+
 ## 可复现的 RC 自动布局实验
 
 用 KiCad 10.0.8 和配套 pcbnew、标准库验证。脚本生成自带样例，初筛 100 组布局并默认复验 3 组。候选 001 的顶层线段总长从 38.109 mm 缩短至 14.643 mm，详见 [板图与开发日志](docs/DEVELOPMENT.md)。仅适用于本样例，复杂板继续使用通用审查流程。

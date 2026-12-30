@@ -35,11 +35,11 @@ def choose(baseline, tested):
     return min(eligible, key=lambda row: (row['length_mm'], row['id']), default=None)
 
 
-def run(out, libs, limit):
+def prepare(out, libs):
     src = out / 'baseline'
     subprocess.run([sys.executable, '-B', ROOT / 'scripts/draft.py', ROOT / 'assets/filter.json',
                     src, '--symbols', libs / 'symbols', '--template', libs / 'template',
-                    '--footprints', libs / 'footprints'], check=True, timeout=180)
+                    '--footprints', libs / 'footprints'], check=True, timeout=180, stdout=sys.stderr)
     project = src / 'filter.kicad_pro'
     base = evaluate(project, out / 'baseline-check')
     if base['status'] != 'pass':
@@ -52,38 +52,51 @@ def run(out, libs, limit):
         pool.append(dict(id=idx, pose=pose, estimate_mm=estimate(paths), status='screened'))
     ranked = sorted(pool, key=lambda row: (row['estimate_mm'], row['id']))
     dump(out / 'screen.json', ranked)
+    return base, ranked
+
+
+def trial(out, candidate):
+    project = out / 'baseline/filter.kicad_pro'
+    pcb = project.with_suffix('.kicad_pcb')
+    row = dict(candidate)
+    folder = out / f"trial-{row['id']:03d}"
+    folder.mkdir()
+    copy = snapshot(project, folder / 'project')
+    b = unrouted(pcb)
+    routes = place(b, row['pose'])
+    board.edit(b, {'routes': routes})
+    dump(folder / 'plan.json', {'place': row['pose'], 'routes': routes})
+    if not board.k.SaveBoard(str(copy.with_suffix('.kicad_pcb')), b, True):
+        raise ValueError('Save failed')
+    result = evaluate(copy, folder / 'review')
+    row.update(status=result['status'], failures=result['failures'],
+               length_mm=result.get('length_mm'), path=str(copy.relative_to(out)))
+    if result['status'] == 'unknown':
+        row['error'] = result['error']
+    else:
+        data = json.loads((folder / 'review/board.json').read_text(encoding='utf8'))
+        actual = {p['ref']: [*p['xy'], p['deg']] for p in data['footprints']}
+        for ref, (x, y, deg) in row['pose'].items():
+            if actual[ref][:2] != [x, y] or (actual[ref][2] - deg) % 360:
+                row['failures'].append(f'{ref}: placement readback')
+                row['status'] = 'reject'
+    dump(folder / 'result.json', row)
+    return row
+
+
+def run(out, libs, limit):
+    base, ranked = prepare(out, libs)
     tested = []
-    for row in ranked[:limit]:
-        folder = out / f"trial-{row['id']:03d}"
-        folder.mkdir()
-        copy = snapshot(project, folder / 'project')
-        b = unrouted(pcb)
-        routes = place(b, row['pose'])
-        board.edit(b, {'routes': routes})
-        dump(folder / 'plan.json', {'place': row['pose'], 'routes': routes})
-        if not board.k.SaveBoard(str(copy.with_suffix('.kicad_pcb')), b, True):
-            raise ValueError('Save failed')
-        result = evaluate(copy, folder / 'review')
-        row.update(status=result['status'], failures=result['failures'],
-                   length_mm=result.get('length_mm'), path=str(copy.relative_to(out)))
-        if result['status'] == 'unknown':
-            row['error'] = result['error']
-        else:
-            data = json.loads((folder / 'review/board.json').read_text(encoding='utf8'))
-            actual = {p['ref']: [*p['xy'], p['deg']] for p in data['footprints']}
-            for ref, (x, y, deg) in row['pose'].items():
-                if actual[ref][:2] != [x, y] or (actual[ref][2] - deg) % 360:
-                    row['failures'].append(f'{ref}: placement readback')
-                    row['status'] = 'reject'
+    for candidate in ranked[:limit]:
+        row = trial(out, candidate)
         tested.append(row)
-        dump(folder / 'result.json', row)
-        print(folder.name, row['status'], row['length_mm'], flush=True)
+        print(row['id'], row['status'], row['length_mm'], flush=True)
     best = choose(base['length_mm'], tested)
     status = 'improved' if best else 'no_improvement'
     if any(row['status'] == 'unknown' for row in tested):
         status = 'incomplete'
         best = None
-    return dict(status=status, kicad=base['kicad'], screened=len(pool), evaluated=len(tested),
+    return dict(status=status, kicad=base['kicad'], screened=len(ranked), evaluated=len(tested),
                 baseline_mm=base['length_mm'], selected=best, trials=tested,
                 objective='shorter F.Cu segments in RC fixture, full checks only on shortlist')
 

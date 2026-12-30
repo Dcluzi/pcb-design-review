@@ -26,7 +26,9 @@ def main():
         record["commands"].append(dict(argv=cmd,rc=res.returncode,stdout=res.stdout,stderr=res.stderr))
         if res.returncode: raise RuntimeError(res.stderr or res.stdout or str(res.returncode))
         return res.stdout+res.stderr
-    record["version"]=run("version").strip()
+    run("version")
+    # Keep diagnostics in commands[].stderr, separate from the version string.
+    record["version"]=record["commands"][-1]["stdout"].strip()
     if not pro.is_file(): record["issues"].append("No matching project. Rules unconfirmed.")
     for mode,src in [("sch",sch),("pcb",pcb)]:
         if not src.is_file(): continue

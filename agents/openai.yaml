@@ -1,0 +1,13 @@
+interface:
+  display_name: PCB 原理图设计与布局布线审查
+  short_description: 设计原理图，排查封装、放置、回流与布线风险，复核投板文件
+  default_prompt: 请用 $pcb-design-review 检查当前工程的原理图、元件摆放和走线，按风险列出处置方法和验证步骤。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

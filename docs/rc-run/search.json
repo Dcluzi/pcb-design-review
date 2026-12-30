@@ -1,0 +1,90 @@
+{
+  "baseline_mm": 38.108829,
+  "evaluated": 3,
+  "kicad": "10.0.8",
+  "objective": "shorter F.Cu segments in RC fixture, full checks only on shortlist",
+  "screened": 100,
+  "selected": {
+    "estimate_mm": 14.642742,
+    "failures": [],
+    "id": 1,
+    "length_mm": 14.642742,
+    "path": "trial-001/project/filter.kicad_pro",
+    "pose": {
+      "C1": [
+        98.5,
+        92.54,
+        -90
+      ],
+      "R1": [
+        98.5,
+        87.46,
+        -90
+      ]
+    },
+    "status": "pass"
+  },
+  "status": "improved",
+  "trials": [
+    {
+      "estimate_mm": 14.642742,
+      "failures": [],
+      "id": 1,
+      "length_mm": 14.642742,
+      "path": "trial-001/project/filter.kicad_pro",
+      "pose": {
+        "C1": [
+          98.5,
+          92.54,
+          -90
+        ],
+        "R1": [
+          98.5,
+          87.46,
+          -90
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "estimate_mm": 14.805,
+      "failures": [],
+      "id": 4,
+      "length_mm": 14.805,
+      "path": "trial-004/project/filter.kicad_pro",
+      "pose": {
+        "C1": [
+          98.5,
+          92.54,
+          180
+        ],
+        "R1": [
+          98.5,
+          87.46,
+          0
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "estimate_mm": 15.096726,
+      "failures": [],
+      "id": 2,
+      "length_mm": 15.096726,
+      "path": "trial-002/project/filter.kicad_pro",
+      "pose": {
+        "C1": [
+          98.5,
+          92.54,
+          180
+        ],
+        "R1": [
+          98.5,
+          87.46,
+          -90
+        ]
+      },
+      "status": "pass"
+    }
+  ]
+}

@@ -64,3 +64,21 @@ kicad-cli pcb export pos --format csv --units mm --exclude-dnp -o review/new-pos
 - 必须另查板框、铜区、阻焊和锡膏实形、特殊焊盘栈、规则、文字、机械、原理图与真实物料。按 V06 叠图。脚本读取板文件载入状态，不能代替指定装配变体。缺原生绑定时以两套导出图、网表及制造文件执行 V01–V07。
 - 对旧版也导出 BOM 与坐标，用唯一输出路径。命名变体先核对两条命令支持的 --variant，再显式指定相同变体，另保留含 DNP 的资料。与独立的预期装配表逐位号核对。验证供货料号、数量、手焊、底面坐标约定和钢网。默认示例仅导出排除 DNP 后的集合。
 - 库表警告先查各版项目自带的 sym-lib-table、fp-lib-table、路径变量和库版本。缺表时保留原始报告。仅在副本恢复可追溯的匹配库表后复验，分别记录前后计数。临时标准库只能用于诊断，不能据此确认未知的定制封装。
+
+## RC 样例的独立验收和布局搜索
+
+只对自带 assets/filter.json 及其同规格测试变体使用以下命令。要求 KiCad 10 CLI、版本完全一致的 pcbnew、标准符号/封装库和工程模板。以下为已验证的 Linux 路径。在技能根目录运行，其他环境先替换解释器和库目录。所有输出目录必须是新路径。
+
+~~~bash
+K=/usr/share/kicad
+PY=/usr/bin/python3
+kicad-cli version
+"$PY" -c "import pcbnew as k; print(k.GetBuildVersion())"
+"$PY" -B scripts/optimize.py work/run1 --libs "$K" --verify 3
+"$PY" -B scripts/evaluate.py work/run1/baseline/filter.kicad_pro work/recheck
+~~~
+
+- 只验收时直接用最后一条命令并指定单页样例的 .kicad_pro。要求同名图板、sym-lib-table、fp-lib-table。只支持默认装配、双层矩形、顶层直线段、无铜区、无自定义规则。不可用于未知目录的批量工程。退出码 0 表示约定的静态检查通过，1 为拒绝，2 为证据不足或执行失败。先看 evaluation.json，再查 checks、board.json、bom.csv、pos.csv。进程异常或无完整新报告按未验证处理。
+- 以 assets/rc-contract.json 为独立验收输入。按位号匹配原始值字符串、库标识、脚号、网络、板面、必装状态和固定位置。样例目标为 R1 1k 串联、C1 100n 输出到地，理想低源阻和高负载阻抗下标称截止频率约 1.59 kHz。仅验证该实现的必要条件，等效改型须另建验收规则。未验证完整焊盘几何、机械装配、公差、频响和 EMC。
+- 搜索器内部生成基准，复制后清除副本走线，只在样例中搜索 R1/C1 的位置与角度，并用回读焊盘构造路径。禁止向它传入用户工程或将其拆线方法套用到现有板。程序输出 screen.json 的 100 项仅做线长初筛，--verify 取 1 到 100，默认为前三项。trial 目录包含 plan.json、工程、独立检查和结果。
+- 查看 search.json 的 status 与 selected.path。退出 0 表示找到更短且通过检查的候选，1 表示复验范围内无改进，2 表示未完成。任一候选证据不足就停止推荐，保留基线。只有状态 improved 才返回候选。严格区分初筛数、复验数与合格数，不推断全局最优。复查板图和实际回流，再做实测。

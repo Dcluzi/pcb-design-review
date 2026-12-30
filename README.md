@@ -8,6 +8,18 @@
 - [技术资料](references/sources.md)
 - [开发日志与验证记录](docs/DEVELOPMENT.md)
 
+## 可复现的 RC 自动布局实验
+
+用 KiCad 10.0.8 和配套 pcbnew、标准库验证。脚本生成自带样例，初筛 100 组布局并默认复验 3 组。候选 001 的顶层线段总长从 38.109 mm 缩短至 14.643 mm，详见 [板图与开发日志](docs/DEVELOPMENT.md)。仅适用于本样例，复杂板继续使用通用审查流程。
+
+```bash
+/usr/bin/python3 -B scripts/optimize.py work/run1 --libs /usr/share/kicad --verify 3
+/usr/bin/python3 -B tests/regression.py work/regression
+/usr/bin/python3 -B tests/search.py work/search
+```
+
+在仓库根目录执行，按本机修改 Python 和标准库路径。每次使用新的输出目录。第一条命令输出 search.json，只有 improved 状态下才采用 selected.path 指向的候选工程。后两条命令重建反例并检查优化结果。详见 [操作方法与验收边界](references/kicad.md)。
+
 ## 使用
 
 克隆或下载本仓库，保留完整目录结构，将整个 `pcb-design-review` 目录放入支持 SKILL.md 的 Agent 技能目录。调用方式如下。

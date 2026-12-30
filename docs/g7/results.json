@@ -1,0 +1,738 @@
+{
+  "date": "2026-12-30",
+  "source_commit": "7a374464a1a90a03bb1ea3c172b1627aa3b2ff13",
+  "freerouting_commit": "aa7d6c0a0dc8b2e861fe20a501839ac5a6a79519",
+  "runs": {
+    "plain": {
+      "code": {
+        "assets/filter.json": "c5da9ec8f43bfac9372420bd3fd45a08d6138426e0aac35ba0ce9497efe82d7d",
+        "assets/rc-contract.json": "23779f496efb4130b9d148efd46a31ca0535d474bbfe69b1d12d606cd094ed6a",
+        "scripts/audit.py": "3df9bccf2e04aec07edf96687d4b16440aefe81296d7d27396eadf1346aad850",
+        "scripts/board.py": "698b27e5f781d90aa29ff465f669f699a2043ef1fb4013b3e4a895d1f65c8452",
+        "scripts/compare.py": "eaaba30b30b179db87f3811b44a910ceb8d90babcfb496ea697b05637413b585",
+        "scripts/constraints.py": "022f87cad374db58615b05a3793d30a3cc735989ff477a5c7ad6ab9cc9d53be4",
+        "scripts/draft.py": "af7cfbf74efa9a79cd1e72fdb64174badacdb4cba4fc21a7a5e60c86ce1efd7a",
+        "scripts/engineering.py": "f1499189a7807fca7d73fc47b4a92e8cf6d86ee976b7ce95b74c07b5eb33ff2e",
+        "scripts/evaluate.py": "ab2c2ca036380dbcea8491cc6f7f87b13fabd5a6e024c09e083da170760ed223",
+        "scripts/freeroute.py": "24afc68c9a89c6c28e232d64bf885611b71c6a189ab34727e031e79ae7543b73",
+        "scripts/goal.py": "0c3e1f85999f993ee3e9c4dde81770651a412b68f99bade880e4fefce1b0b687",
+        "scripts/offline_java.py": "07f5b2b3236574ae5d55ebc90a2194f736e5343e87183e0546ae2274448881e8",
+        "scripts/optimize.py": "d9812bf294ba26a77b226dbe66b381f4c745d573a1a9dc6e7bfab9a6be2bcf65",
+        "scripts/path_goal.py": "f72d4426ab4c025baea373a7dbf6dac319d43e6d27bdd5796a2f07f550a8e27d",
+        "scripts/placement.py": "d81075a4c9ded29941bea7141bef6cc0e07ab078cba0aab1733a62a71eb15f1d",
+        "scripts/rc_guard.py": "4f91026580e385b1881d01943e0b9a93554986e11fb8a37e87eab7ff6fa7f3e7",
+        "scripts/routing.py": "21d1795740197515f744ee6da049da625edebcc8a8c383b20d7c73306ab704b7",
+        "scripts/seed.py": "40095e8a858fe167276a2e47f0967b6446fbe8755cd80f41d53a7cf5facfdfdb"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "scripts/offline_java.py",
+        "<java25>",
+        "-Djava.awt.headless=true",
+        "-jar",
+        "<freerouting-2.6.0.jar>",
+        "-de",
+        "filter.dsn",
+        "-do",
+        "filter.ses",
+        "--gui.enabled=false",
+        "--api_server.enabled=false",
+        "--profile.allow_telemetry=false",
+        "--usage_and_diagnostic_data.disable_analytics=true",
+        "--router.max_threads=1",
+        "--router.autorouter.item_order_seed=42",
+        "--router.autorouter.max_passes=10",
+        "--router.layers.routable=true,false",
+        "--user_data_path=<run>/settings"
+      ],
+      "dsn_sha256": "7e38c899e5ab43afd7868c696a9e7161cd34c107ec47f877c7708888258caeb8",
+      "evidence": {
+        "candidate/filter.kicad_pcb": "726dcf4908d7b21c0f5b025057c6854660ddb4999e5b4b06b2bb29202aa7aa84",
+        "candidate/filter.kicad_pro": "c4b7bf5cc3be48f22f4d6306c9660e637afd859da78bce1fd2a1f53f185fdcdc",
+        "candidate/filter.kicad_sch": "ad5732963753e7196173e2a20132895dcd29f23c04fa530b767ac22336e65090",
+        "candidate/fp-lib-table": "f54f0ad728c457c01e2300153c3956083d5780eb6e7c2fbf3cf978ad2dea8420",
+        "candidate/sym-lib-table": "1987494b38f640c0834026e207eeb6dbb160d8b4c865bc0ca01c56f8b091e92a",
+        "filter.dsn": "7e38c899e5ab43afd7868c696a9e7161cd34c107ec47f877c7708888258caeb8",
+        "filter.ses": "7b6ab7d8b9cbac72ab7daebb29c02c993e0b8127ddbc7bba0593ae33acd67a42",
+        "input/filter.kicad_pcb": "737add71e39f1066713cd0229b9e9b1234ae6d95eb31527b6cc8ffdacf8629d7",
+        "input/filter.kicad_pro": "c4b7bf5cc3be48f22f4d6306c9660e637afd859da78bce1fd2a1f53f185fdcdc",
+        "input/filter.kicad_sch": "ad5732963753e7196173e2a20132895dcd29f23c04fa530b767ac22336e65090",
+        "input/fp-lib-table": "f54f0ad728c457c01e2300153c3956083d5780eb6e7c2fbf3cf978ad2dea8420",
+        "input/sym-lib-table": "1987494b38f640c0834026e207eeb6dbb160d8b4c865bc0ca01c56f8b091e92a",
+        "review/evaluation.json": "6a3c60b884059b26195644b56b2d302c59573184f04bfd2487d27b257e9d1362",
+        "router.log": "3d93c7ab51836b46551bfe211d64399fc6c4b78f68ee424c50fe87b22eae07ab"
+      },
+      "exit": 0,
+      "guarded": false,
+      "item_order_seed": 42,
+      "jar_sha256": "a2929fe37767a71d119f52ac99a1615a9aa2b0538742fa514ddafd72a7785729",
+      "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+      "kicad": "10.0.8",
+      "mode": "solve",
+      "original_unprotected_mm": 38.108829,
+      "result": {
+        "contract": "rc-lowpass-v1",
+        "counts": {
+          "erc": {},
+          "schematic_parity": {},
+          "unconnected_items": {},
+          "violations": {}
+        },
+        "failures": [],
+        "geometry": [
+          [
+            "/GND",
+            "F.Cu",
+            0.2,
+            [
+              [
+                95.0,
+                92.54
+              ],
+              [
+                108.225,
+                92.54
+              ]
+            ]
+          ],
+          [
+            "/GND",
+            "F.Cu",
+            0.2,
+            [
+              [
+                108.225,
+                92.54
+              ],
+              [
+                109.0,
+                93.315
+              ]
+            ]
+          ],
+          [
+            "/IN",
+            "F.Cu",
+            0.2,
+            [
+              [
+                95.0,
+                87.46
+              ],
+              [
+                101.175,
+                87.46
+              ]
+            ]
+          ],
+          [
+            "/IN",
+            "F.Cu",
+            0.2,
+            [
+              [
+                101.175,
+                87.46
+              ],
+              [
+                102.0,
+                86.635
+              ]
+            ]
+          ],
+          [
+            "/OUT",
+            "F.Cu",
+            0.2,
+            [
+              [
+                95.0,
+                90.0
+              ],
+              [
+                100.285,
+                90.0
+              ]
+            ]
+          ],
+          [
+            "/OUT",
+            "F.Cu",
+            0.2,
+            [
+              [
+                100.285,
+                90.0
+              ],
+              [
+                102.0,
+                88.285
+              ]
+            ]
+          ],
+          [
+            "/OUT",
+            "F.Cu",
+            0.2,
+            [
+              [
+                102.0,
+                88.285
+              ],
+              [
+                105.52,
+                88.285
+              ]
+            ]
+          ],
+          [
+            "/OUT",
+            "F.Cu",
+            0.2,
+            [
+              [
+                105.52,
+                88.285
+              ],
+              [
+                109.0,
+                91.765
+              ]
+            ]
+          ]
+        ],
+        "ignored": {
+          "drc": [
+            "missing_courtyard",
+            "track_not_centered_on_via",
+            "tuning_profile_track_geometries",
+            "footprint_filters_mismatch",
+            "footprint_type_mismatch"
+          ],
+          "erc": [
+            "single_global_label",
+            "four_way_junction",
+            "simulation_model_issue",
+            "footprint_filter"
+          ]
+        },
+        "kicad": "10.0.8",
+        "length_mm": 37.814581,
+        "nets_mm": {
+          "/GND": 14.321016,
+          "/IN": 7.341726,
+          "/OUT": 16.151839
+        },
+        "status": "pass"
+      },
+      "router": "Freerouting 2.6.0",
+      "ses_sha256": "7b6ab7d8b9cbac72ab7daebb29c02c993e0b8127ddbc7bba0593ae33acd67a42",
+      "socket_filter": true,
+      "solver_wall_s": 5.994,
+      "status": "pass",
+      "recheck": {
+        "status": "pass",
+        "same_result": true,
+        "same_session": true
+      }
+    },
+    "guarded": {
+      "code": {
+        "assets/filter.json": "c5da9ec8f43bfac9372420bd3fd45a08d6138426e0aac35ba0ce9497efe82d7d",
+        "assets/rc-contract.json": "23779f496efb4130b9d148efd46a31ca0535d474bbfe69b1d12d606cd094ed6a",
+        "scripts/audit.py": "3df9bccf2e04aec07edf96687d4b16440aefe81296d7d27396eadf1346aad850",
+        "scripts/board.py": "698b27e5f781d90aa29ff465f669f699a2043ef1fb4013b3e4a895d1f65c8452",
+        "scripts/compare.py": "eaaba30b30b179db87f3811b44a910ceb8d90babcfb496ea697b05637413b585",
+        "scripts/constraints.py": "022f87cad374db58615b05a3793d30a3cc735989ff477a5c7ad6ab9cc9d53be4",
+        "scripts/draft.py": "af7cfbf74efa9a79cd1e72fdb64174badacdb4cba4fc21a7a5e60c86ce1efd7a",
+        "scripts/engineering.py": "f1499189a7807fca7d73fc47b4a92e8cf6d86ee976b7ce95b74c07b5eb33ff2e",
+        "scripts/evaluate.py": "ab2c2ca036380dbcea8491cc6f7f87b13fabd5a6e024c09e083da170760ed223",
+        "scripts/freeroute.py": "24afc68c9a89c6c28e232d64bf885611b71c6a189ab34727e031e79ae7543b73",
+        "scripts/goal.py": "0c3e1f85999f993ee3e9c4dde81770651a412b68f99bade880e4fefce1b0b687",
+        "scripts/offline_java.py": "07f5b2b3236574ae5d55ebc90a2194f736e5343e87183e0546ae2274448881e8",
+        "scripts/optimize.py": "d9812bf294ba26a77b226dbe66b381f4c745d573a1a9dc6e7bfab9a6be2bcf65",
+        "scripts/path_goal.py": "f72d4426ab4c025baea373a7dbf6dac319d43e6d27bdd5796a2f07f550a8e27d",
+        "scripts/placement.py": "d81075a4c9ded29941bea7141bef6cc0e07ab078cba0aab1733a62a71eb15f1d",
+        "scripts/rc_guard.py": "4f91026580e385b1881d01943e0b9a93554986e11fb8a37e87eab7ff6fa7f3e7",
+        "scripts/routing.py": "21d1795740197515f744ee6da049da625edebcc8a8c383b20d7c73306ab704b7",
+        "scripts/seed.py": "40095e8a858fe167276a2e47f0967b6446fbe8755cd80f41d53a7cf5facfdfdb"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "scripts/offline_java.py",
+        "<java25>",
+        "-Djava.awt.headless=true",
+        "-jar",
+        "<freerouting-2.6.0.jar>",
+        "-de",
+        "filter.dsn",
+        "-do",
+        "filter.ses",
+        "--gui.enabled=false",
+        "--api_server.enabled=false",
+        "--profile.allow_telemetry=false",
+        "--usage_and_diagnostic_data.disable_analytics=true",
+        "--router.max_threads=1",
+        "--router.autorouter.item_order_seed=42",
+        "--router.autorouter.max_passes=10",
+        "--router.layers.routable=true,false",
+        "--user_data_path=<run>/settings"
+      ],
+      "dsn_sha256": "d02c02aa3d4d25db557d53c11f4fcf571586515645183a2a7c75540c7efe154e",
+      "evidence": {
+        "candidate/filter.kicad_pcb": "7f2530e700f3c5459e149b3b000e88788795d00fa189e26bbee6f723e82ff1a2",
+        "candidate/filter.kicad_pro": "c4b7bf5cc3be48f22f4d6306c9660e637afd859da78bce1fd2a1f53f185fdcdc",
+        "candidate/filter.kicad_sch": "29ede1273416c3037e976597849f4a692ba4ddf9166aa9b942ae1a1145e296cb",
+        "candidate/fp-lib-table": "f54f0ad728c457c01e2300153c3956083d5780eb6e7c2fbf3cf978ad2dea8420",
+        "candidate/sym-lib-table": "1987494b38f640c0834026e207eeb6dbb160d8b4c865bc0ca01c56f8b091e92a",
+        "filter.dsn": "d02c02aa3d4d25db557d53c11f4fcf571586515645183a2a7c75540c7efe154e",
+        "filter.ses": "7a3d188ad0048ba5f8d099a97f4058cfd6706612203e2f65dcb6c488b19350cd",
+        "input/filter.kicad_pcb": "8d7e9267c16e9ccda6d014c274fe27a253ad98a59a7758760b0b7b2db16c112b",
+        "input/filter.kicad_pro": "c4b7bf5cc3be48f22f4d6306c9660e637afd859da78bce1fd2a1f53f185fdcdc",
+        "input/filter.kicad_sch": "29ede1273416c3037e976597849f4a692ba4ddf9166aa9b942ae1a1145e296cb",
+        "input/fp-lib-table": "f54f0ad728c457c01e2300153c3956083d5780eb6e7c2fbf3cf978ad2dea8420",
+        "input/sym-lib-table": "1987494b38f640c0834026e207eeb6dbb160d8b4c865bc0ca01c56f8b091e92a",
+        "review/evaluation.json": "6b63c5f7ade6cf0ccc0966d4055a6d545fbeb1d98cb55027b2eac74c835323eb",
+        "router.log": "ebe3890ea85f47cb7c46a30bc6c05e57536d7eb8ccf480a9bea5d39df4376674"
+      },
+      "exit": 0,
+      "guarded": true,
+      "item_order_seed": 42,
+      "jar_sha256": "a2929fe37767a71d119f52ac99a1615a9aa2b0538742fa514ddafd72a7785729",
+      "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+      "kicad": "10.0.8",
+      "mode": "solve",
+      "original_unprotected_mm": 38.108829,
+      "result": {
+        "contract": "rc-lowpass-v1-guarded-v1",
+        "counts": {
+          "erc": {},
+          "schematic_parity": {},
+          "unconnected_items": {},
+          "violations": {}
+        },
+        "failures": [],
+        "geometry": [
+          [
+            "/GND",
+            "F.Cu",
+            0.2,
+            [
+              [
+                95.0,
+                92.54
+              ],
+              [
+                108.225,
+                92.54
+              ]
+            ]
+          ],
+          [
+            "/GND",
+            "F.Cu",
+            0.2,
+            [
+              [
+                108.225,
+                92.54
+              ],
+              [
+                109.0,
+                93.315
+              ]
+            ]
+          ],
+          [
+            "/IN",
+            "F.Cu",
+            0.2,
+            [
+              [
+                99.0,
+                87.46
+              ],
+              [
+                101.175,
+                87.46
+              ]
+            ]
+          ],
+          [
+            "/IN",
+            "F.Cu",
+            0.2,
+            [
+              [
+                101.175,
+                87.46
+              ],
+              [
+                102.0,
+                86.635
+              ]
+            ]
+          ],
+          [
+            "/IN",
+            "F.Cu",
+            0.25,
+            [
+              [
+                95.0,
+                87.46
+              ],
+              [
+                99.0,
+                87.46
+              ]
+            ]
+          ],
+          [
+            "/OUT",
+            "F.Cu",
+            0.2,
+            [
+              [
+                95.0,
+                90.0
+              ],
+              [
+                96.3417,
+                91.3417
+              ]
+            ]
+          ],
+          [
+            "/OUT",
+            "F.Cu",
+            0.2,
+            [
+              [
+                96.3417,
+                91.3417
+              ],
+              [
+                102.0,
+                91.3417
+              ]
+            ]
+          ],
+          [
+            "/OUT",
+            "F.Cu",
+            0.2,
+            [
+              [
+                102.0,
+                88.285
+              ],
+              [
+                102.0,
+                91.3417
+              ]
+            ]
+          ],
+          [
+            "/OUT",
+            "F.Cu",
+            0.2,
+            [
+              [
+                102.0,
+                91.3417
+              ],
+              [
+                102.4233,
+                91.765
+              ]
+            ]
+          ],
+          [
+            "/OUT",
+            "F.Cu",
+            0.2,
+            [
+              [
+                102.4233,
+                91.765
+              ],
+              [
+                109.0,
+                91.765
+              ]
+            ]
+          ]
+        ],
+        "guard": {
+          "area_ok": true,
+          "failures": [],
+          "gap_mm": 0.2417,
+          "locked": [
+            [
+              "/IN",
+              0.25,
+              [
+                [
+                  95.0,
+                  87.46
+                ],
+                [
+                  99.0,
+                  87.46
+                ]
+              ]
+            ]
+          ]
+        },
+        "ignored": {
+          "drc": [
+            "missing_courtyard",
+            "track_not_centered_on_via",
+            "tuning_profile_track_geometries",
+            "footprint_filters_mismatch",
+            "footprint_type_mismatch"
+          ],
+          "erc": [
+            "single_global_label",
+            "four_way_junction",
+            "simulation_model_issue",
+            "footprint_filter"
+          ]
+        },
+        "kicad": "10.0.8",
+        "length_mm": 39.450529,
+        "nets_mm": {
+          "/GND": 14.321016,
+          "/IN": 7.341726,
+          "/OUT": 17.787787
+        },
+        "status": "pass"
+      },
+      "router": "Freerouting 2.6.0",
+      "ses_sha256": "7a3d188ad0048ba5f8d099a97f4058cfd6706612203e2f65dcb6c488b19350cd",
+      "socket_filter": true,
+      "solver_wall_s": 4.844,
+      "status": "pass",
+      "recheck": {
+        "status": "pass",
+        "same_result": true,
+        "same_session": true
+      }
+    }
+  },
+  "controls": {
+    "check-clear": {
+      "status": "pass",
+      "failures": [],
+      "counts": {
+        "erc": {},
+        "schematic_parity": {},
+        "unconnected_items": {},
+        "violations": {}
+      },
+      "guard": {
+        "area_ok": true,
+        "failures": [],
+        "gap_mm": 0.25,
+        "locked": [
+          [
+            "/IN",
+            0.25,
+            [
+              [
+                95.0,
+                87.46
+              ],
+              [
+                99.0,
+                87.46
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "check-cross": {
+      "status": "reject",
+      "failures": [
+        "violations: {'error': 1}",
+        "keepout_contact:/OUT"
+      ],
+      "counts": {
+        "erc": {},
+        "schematic_parity": {},
+        "unconnected_items": {},
+        "violations": {
+          "error": 1
+        }
+      },
+      "guard": {
+        "area_ok": true,
+        "failures": [
+          "keepout_contact:/OUT"
+        ],
+        "gap_mm": -0.1,
+        "locked": [
+          [
+            "/IN",
+            0.25,
+            [
+              [
+                95.0,
+                87.46
+              ],
+              [
+                99.0,
+                87.46
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "check-edge": {
+      "status": "reject",
+      "failures": [
+        "violations: {'error': 1}",
+        "keepout_contact:/OUT"
+      ],
+      "counts": {
+        "erc": {},
+        "schematic_parity": {},
+        "unconnected_items": {},
+        "violations": {
+          "error": 1
+        }
+      },
+      "guard": {
+        "area_ok": true,
+        "failures": [
+          "keepout_contact:/OUT"
+        ],
+        "gap_mm": -0.05,
+        "locked": [
+          [
+            "/IN",
+            0.25,
+            [
+              [
+                95.0,
+                87.46
+              ],
+              [
+                99.0,
+                87.46
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "check-remove": {
+      "status": "reject",
+      "failures": [
+        "PCB: unexpected variant, layer count or zone count",
+        "keepout_definition"
+      ],
+      "counts": {
+        "erc": {},
+        "schematic_parity": {},
+        "unconnected_items": {},
+        "violations": {}
+      },
+      "guard": {
+        "area_ok": false,
+        "failures": [
+          "keepout_definition"
+        ],
+        "gap_mm": 0.2417,
+        "locked": [
+          [
+            "/IN",
+            0.25,
+            [
+              [
+                95.0,
+                87.46
+              ],
+              [
+                99.0,
+                87.46
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "check-tangent": {
+      "status": "reject",
+      "failures": [
+        "keepout_contact:/OUT"
+      ],
+      "counts": {
+        "erc": {},
+        "schematic_parity": {},
+        "unconnected_items": {},
+        "violations": {}
+      },
+      "guard": {
+        "area_ok": true,
+        "failures": [
+          "keepout_contact:/OUT"
+        ],
+        "gap_mm": -0.0,
+        "locked": [
+          [
+            "/IN",
+            0.25,
+            [
+              [
+                95.0,
+                87.46
+              ],
+              [
+                99.0,
+                87.46
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "check-unlock": {
+      "status": "reject",
+      "failures": [
+        "locked_copper"
+      ],
+      "counts": {
+        "erc": {},
+        "schematic_parity": {},
+        "unconnected_items": {},
+        "violations": {}
+      },
+      "guard": {
+        "area_ok": true,
+        "failures": [
+          "locked_copper"
+        ],
+        "gap_mm": 0.2417,
+        "locked": []
+      }
+    },
+    "drift": {
+      "status": "unknown",
+      "mode": "recheck",
+      "error": "Invalid solve, changed evidence, profile or code"
+    },
+    "profile": {
+      "status": "unknown",
+      "mode": "recheck",
+      "error": "Invalid solve, changed evidence, profile or code"
+    }
+  }
+}

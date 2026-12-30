@@ -8,13 +8,17 @@
 - [Glasgow Interface Explorer 贡献者](https://github.com/GlasgowEmbedded/glasgow/tree/fe84050f28) 提供原始硬件。DeepPCB [来源表](https://github.com/arx-lab/deeppcb/blob/4489bbd3ae925bda374c02a5e19599a1fd5b5e87/tasks/SOURCES.md) 为 esd-protection 指明 0BSD 或 Apache-2.0。上游 [0BSD](https://github.com/GlasgowEmbedded/glasgow/blob/fe84050f28/LICENSE-0BSD.txt) 与 [Apache](https://github.com/GlasgowEmbedded/glasgow/blob/fe84050f28/LICENSE-Apache-2.0.txt) 文本均已核对。本项目按 0BSD 使用本地副本做扰动实验，保留归属。基准来自已布线的 answer-key，属于已知参考回归，不是从空板完成公开评测。仓库不重新发布原板和变体。
 - [KiCad](https://www.kicad.org/) 的 pcbnew 与 kicad-cli 负责工程读写、DRC 和交换文件。工具需另行安装。复用依赖的版本、命令和本地结果见开发日志。
 
+### G7 新增的外部程序
+
+- [Freerouting 2.6.0](https://github.com/freerouting/freerouting/releases/tag/v2.6.0)，感谢 Freerouting 项目的维护者和贡献者。已核对 [发布源码 aa7d6c0](https://github.com/freerouting/freerouting/tree/aa7d6c0a0dc8b2e861fe20a501839ac5a6a79519) 和 [LICENSE](https://github.com/freerouting/freerouting/blob/aa7d6c0a0dc8b2e861fe20a501839ac5a6a79519/LICENSE) 的 GPL v3 文本（blob ef7e7efc09c9）。实际使用官方发布的 JAR，按 GitHub Release 资产摘要核验 SHA-256。该项目实现布线搜索和 SES 生成。本库自写调用、回读、几何验收和复验逻辑。[命令行参数](https://github.com/freerouting/freerouting/blob/v2.6.0/docs/command_line_arguments.md)与[布线顺序种子](https://github.com/freerouting/freerouting/blob/v2.6.0/src/main/java/app/freerouting/settings/AutorouterSettings.java#L129-L135)以该版本为准。
+- Java 使用 [Eclipse Temurin 25](https://adoptium.net/temurin/releases/?version=25) 的 Linux x64 JRE 25.0.5.1+2，下载包与 Adoptium 元数据中的 SHA-256 相符（2edef9e4f81ec5ee426d023336d4cfbd7b4644e99884e7a73a6a867b70b17acf）。[libseccomp](https://github.com/seccomp/libseccomp) 由系统提供。上述运行时和 JAR 均不随本库打包。发布了本项目自有 RC 样例产生的两份 SES，未引入上游样例和模型。
+
 ## 仅评估，未纳入代码或模型
 
 下表列出本次实际读取的根 LICENSE 文件，短编号是 Git blob 的前 12 位，便于复核当时所见文本。它不代表所有依赖、设计和资源均按同一许可发布。
 
 | 项目与许可原文 | 根许可及文件编号 | 计划借鉴，尚未引入 |
 |---|---|---|
-| [Freerouting](https://github.com/freerouting/freerouting/blob/19442cb5fbd9ecda0f4cd8338b02532419b0faae/LICENSE) | GPL v3 文本 ef7e7efc09c9 | 作为外部布线器，另查发行包及依赖 |
 | [KiCad Agentic MCP / Konnect](https://github.com/nevenfo/kicad-agentic-mcp/blob/agentic/main/LICENSE) | AGPL v3 文本 be3f7b28e564 | 研究事务回滚和证据保存，不复制实现 |
 | [PCBWorld](https://github.com/LGAI-Research/PCBWorld/blob/main/LICENSE) | BSD-3-Clause eed09b335f55 | LG AI Research 的统一对照实验。按上游 README，独立引擎为 GPLv3，已发布权重另有非商业条款，不能按主仓许可处理权重及输出 |
 | [pcb-router](https://github.com/embeddedci-com/pcb-router/blob/main/LICENSE) | Apache-2.0 d64569567334 | 按网络反馈失败原因 |

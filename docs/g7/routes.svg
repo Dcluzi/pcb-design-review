@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 408" width="1120" height="408" font-family="DejaVu Sans, sans-serif">
+<rect width="1120" height="408" fill="#102438"/>
+<text x="24" y="37" font-size="20" fill="#f0f6fc" text-anchor="start">A   Unrouted input</text>
+<text x="544" y="37" font-size="18" fill="#abc7db" text-anchor="end">37.8146 mm</text>
+<rect x="24" y="58" width="524" height="296" fill="#142f45" rx="8"/>
+<line x1="86.0" y1="281.6600000000002" x2="469.52499999999986" y2="281.6600000000002" stroke="#5bd3b6" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="469.52499999999986" y1="281.6600000000002" x2="492.0" y2="304.13499999999993" stroke="#5bd3b6" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="86.0" y1="134.3399999999998" x2="265.07499999999993" y2="134.3399999999998" stroke="#76cfef" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="265.07499999999993" y1="134.3399999999998" x2="289.0" y2="110.41500000000015" stroke="#76cfef" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="86.0" y1="208.0" x2="239.2649999999999" y2="208.0" stroke="#ffb64e" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="239.2649999999999" y1="208.0" x2="289.0" y2="158.2649999999999" stroke="#ffb64e" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="289.0" y1="158.2649999999999" x2="391.07999999999987" y2="158.2649999999999" stroke="#ffb64e" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="391.07999999999987" y1="158.2649999999999" x2="492.0" y2="259.185" stroke="#ffb64e" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<rect x="275.225" y="98.81500000000014" width="27.549999999999997" height="23.200000000000003" rx="3" fill="#76cfef"/>
+<text x="289.0" y="115.41500000000015" font-size="14" fill="#102438" text-anchor="middle">1</text>
+<rect x="275.225" y="146.6649999999999" width="27.549999999999997" height="23.200000000000003" rx="3" fill="#ffb64e"/>
+<text x="289.0" y="163.2649999999999" font-size="14" fill="#102438" text-anchor="middle">2</text>
+<rect x="478.225" y="246.135" width="27.549999999999997" height="26.1" rx="3" fill="#ffb64e"/>
+<text x="492.0" y="264.185" font-size="14" fill="#102438" text-anchor="middle">1</text>
+<rect x="478.225" y="291.0849999999999" width="27.549999999999997" height="26.1" rx="3" fill="#5bd3b6"/>
+<text x="492.0" y="309.13499999999993" font-size="14" fill="#102438" text-anchor="middle">2</text>
+<rect x="61.35" y="109.6899999999998" width="49.3" height="49.3" rx="3" fill="#76cfef"/>
+<text x="86.0" y="139.3399999999998" font-size="14" fill="#102438" text-anchor="middle">1</text>
+<rect x="61.35" y="183.35" width="49.3" height="49.3" rx="24.65" fill="#ffb64e"/>
+<text x="86.0" y="213.0" font-size="14" fill="#102438" text-anchor="middle">2</text>
+<rect x="61.35" y="257.0100000000002" width="49.3" height="49.3" rx="24.65" fill="#5bd3b6"/>
+<text x="86.0" y="286.6600000000002" font-size="14" fill="#102438" text-anchor="middle">3</text>
+<text x="86" y="92" font-size="16" fill="#d6e3f2" text-anchor="middle">J1</text>
+<text x="289" y="86.19999999999992" font-size="16" fill="#d6e3f2" text-anchor="middle">R1</text>
+<text x="492" y="234.10000000000016" font-size="16" fill="#d6e3f2" text-anchor="middle">C1</text>
+<text x="24" y="386" font-size="16" fill="#ffcb7c" text-anchor="start">F.Cu    /OUT   16.1518 mm</text>
+<text x="571" y="37" font-size="20" fill="#f0f6fc" text-anchor="start">B   Locked trace + keepout</text>
+<text x="1091" y="37" font-size="18" fill="#abc7db" text-anchor="end">39.4505 mm</text>
+<rect x="571" y="58" width="524" height="296" fill="#142f45" rx="8"/>
+<rect x="720" y="179" width="58" height="58" fill="#742e46" stroke="#ff798c" stroke-dasharray="4 3"/>
+<text x="749" y="212" font-size="14" fill="#ffc4c9" text-anchor="middle">KEEP</text>
+<line x1="633.0" y1="281.6600000000002" x2="1016.5249999999999" y2="281.6600000000002" stroke="#5bd3b6" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="1016.5249999999999" y1="281.6600000000002" x2="1039.0" y2="304.13499999999993" stroke="#5bd3b6" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="749.0" y1="134.3399999999998" x2="812.0749999999999" y2="134.3399999999998" stroke="#76cfef" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="812.0749999999999" y1="134.3399999999998" x2="836.0" y2="110.41500000000015" stroke="#76cfef" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="633.0" y1="134.3399999999998" x2="749.0" y2="134.3399999999998" stroke="#ffffff" stroke-width="7.25" stroke-linecap="round"/>
+<line x1="633.0" y1="208.0" x2="671.9093" y2="246.9093000000001" stroke="#ffb64e" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="671.9093" y1="246.9093000000001" x2="836.0" y2="246.9093000000001" stroke="#ffb64e" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="836.0" y1="158.2649999999999" x2="836.0" y2="246.9093000000001" stroke="#ffb64e" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="836.0" y1="246.9093000000001" x2="848.2756999999999" y2="259.185" stroke="#ffb64e" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<line x1="848.2756999999999" y1="259.185" x2="1039.0" y2="259.185" stroke="#ffb64e" stroke-width="5.800000000000001" stroke-linecap="round"/>
+<rect x="1025.225" y="246.135" width="27.549999999999997" height="26.1" rx="3" fill="#ffb64e"/>
+<text x="1039.0" y="264.185" font-size="14" fill="#102438" text-anchor="middle">1</text>
+<rect x="1025.225" y="291.0849999999999" width="27.549999999999997" height="26.1" rx="3" fill="#5bd3b6"/>
+<text x="1039.0" y="309.13499999999993" font-size="14" fill="#102438" text-anchor="middle">2</text>
+<rect x="822.225" y="98.81500000000014" width="27.549999999999997" height="23.200000000000003" rx="3" fill="#76cfef"/>
+<text x="836.0" y="115.41500000000015" font-size="14" fill="#102438" text-anchor="middle">1</text>
+<rect x="822.225" y="146.6649999999999" width="27.549999999999997" height="23.200000000000003" rx="3" fill="#ffb64e"/>
+<text x="836.0" y="163.2649999999999" font-size="14" fill="#102438" text-anchor="middle">2</text>
+<rect x="608.35" y="109.6899999999998" width="49.3" height="49.3" rx="3" fill="#76cfef"/>
+<text x="633.0" y="139.3399999999998" font-size="14" fill="#102438" text-anchor="middle">1</text>
+<rect x="608.35" y="183.35" width="49.3" height="49.3" rx="24.65" fill="#ffb64e"/>
+<text x="633.0" y="213.0" font-size="14" fill="#102438" text-anchor="middle">2</text>
+<rect x="608.35" y="257.0100000000002" width="49.3" height="49.3" rx="24.65" fill="#5bd3b6"/>
+<text x="633.0" y="286.6600000000002" font-size="14" fill="#102438" text-anchor="middle">3</text>
+<text x="633" y="92" font-size="16" fill="#d6e3f2" text-anchor="middle">J1</text>
+<text x="836" y="86.19999999999992" font-size="16" fill="#d6e3f2" text-anchor="middle">R1</text>
+<text x="1039" y="234.10000000000016" font-size="16" fill="#d6e3f2" text-anchor="middle">C1</text>
+<text x="691" y="118" font-size="13" fill="white" text-anchor="middle">LOCK</text>
+<text x="571" y="386" font-size="16" fill="#ffcb7c" text-anchor="start">F.Cu    /OUT   17.7878 mm     Gap   0.2417 mm</text>
+</svg>

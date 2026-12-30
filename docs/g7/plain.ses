@@ -1,0 +1,71 @@
+(session filter
+  (base_design filter)
+  (placement
+    (resolution um 10)
+    (component "Resistor_SMD:R_0603_1608Metric"
+      (place R1 1020000 -874600 front 270)
+    )
+    (component "Capacitor_SMD:C_0603_1608Metric"
+      (place C1 1090000 -925400 front 270)
+    )
+    (component "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+      (place J1 950000 -874600 front 0)
+    )
+  )
+  (was_is
+  )
+  (routes 
+    (resolution um 10)
+    (parser
+      (host_cad "KiCad's Pcbnew")
+      (host_version "10.0.8")
+    )
+    (library_out 
+      (padstack "Via[0-1]_600:300_um"
+        (shape
+          (circle F.Cu 6000 0 0)
+        )
+        (shape
+          (circle B.Cu 6000 0 0)
+        )
+        (attach off)
+      )
+    )
+    (network_out 
+      (net "/IN"
+        (wire
+          (path F.Cu 2000
+            950000 -874600
+            1011750 -874600
+            1020000 -866350
+          )
+        )
+      )
+      (net "/OUT"
+        (wire
+          (path F.Cu 2000
+            1020000 -882850
+            1002850 -900000
+            950000 -900000
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            1020000 -882850
+            1055200 -882850
+            1090000 -917650
+          )
+        )
+      )
+      (net "/GND"
+        (wire
+          (path F.Cu 2000
+            950000 -925400
+            1082250 -925400
+            1090000 -933150
+          )
+        )
+      )
+    )
+  )
+)

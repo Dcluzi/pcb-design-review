@@ -73,13 +73,15 @@ def check_exports(folder, parts):
     return failures
 
 
-def check_board(data):
+def check_board(data, *, guarded=False):
     errors = []
     parts = {p['ref']: p for p in data['footprints']}
     if sorted(p['ref'] for p in data['footprints']) != sorted(CONTRACT['parts']):
         errors.append('PCB: component set')
-    if data['variant'] or data['copper_layers'] != 2 or data['zones']:
-        errors.append('PCB: requires default variant, two layers and no zones')
+    if data['variant'] or data['copper_layers'] != 2 or data['zones'] != int(guarded):
+        errors.append('PCB: unexpected variant, layer count or zone count')
+    if guarded:
+        errors.extend(data['guard']['failures'])
     pins = []
     for ref, p in parts.items():
         if ref not in CONTRACT['parts']:

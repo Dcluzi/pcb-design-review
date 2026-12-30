@@ -43,9 +43,11 @@ def read_board(path):
     return data
 
 
-def evaluate(project, out):
+def evaluate(project, out, *, guarded=False):
     out.mkdir(parents=True, exist_ok=False)
     report = dict(contract=CONTRACT['id'], status='unknown', failures=[], source=str(project))
+    if guarded:
+        report['contract'] += '-guarded-v1'
     errors = report['failures']
     try:
         copy = snapshot(project.resolve(), out / 'input')
@@ -62,8 +64,11 @@ def evaluate(project, out):
         data = read_board(copy.with_suffix('.kicad_pcb'))
         if data['version'] != summary['version'] or not data['version'].startswith('10.'):
             raise ValueError('Requires matching KiCad 10 CLI and pcbnew')
+        if guarded:
+            from rc_guard import inspect
+            data['guard'] = report['guard'] = inspect(copy.with_suffix('.kicad_pcb'))
         dump(out / 'board.json', data)
-        parts, findings, lengths = check_board(data)
+        parts, findings, lengths = check_board(data, guarded=guarded)
         errors.extend(findings)
         report.update(kicad=data['version'], length_mm=round(sum(lengths.values()), 6),
                       nets_mm=lengths, counts=summary['counts'],
